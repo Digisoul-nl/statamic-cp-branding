@@ -1,0 +1,92 @@
+/*
+ * Digisoul-branding voor het Statamic-CP (v6).
+ * Statamic laadt dit bestand op elke CP-pagina; alles hieronder is daarom
+ * beperkt tot body.outside: het inlogscherm, wachtwoord vergeten en 2FA.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap');
+
+body.outside {
+    --ds-blue-200: #cdeafc;
+    --ds-blue-500: #159ae2;
+    --ds-blue-600: #0f76bf;
+    --ds-blue-900: #0a4669;
+    --ds-yellow-400: #fecb11;
+    --ds-orange-500: #f5671a;
+
+    --theme-color-primary: var(--ds-blue-500);
+    --color-primary: var(--ds-blue-500);
+    --theme-color-ui-accent-bg: var(--ds-blue-600);
+    --theme-color-ui-accent-text: var(--ds-blue-600);
+    --theme-color-focus-outline: var(--ds-blue-500);
+
+    min-height: 100vh;
+    background-color: var(--ds-blue-200) !important;
+    background-image:
+        radial-gradient(38rem 38rem at 6% 100%, rgb(254 203 17 / 0.45), transparent 60%),
+        radial-gradient(30rem 30rem at 100% 0%, rgb(245 103 26 / 0.22), transparent 60%),
+        radial-gradient(50rem 40rem at 50% 30%, rgb(255 255 255 / 0.55), transparent 70%);
+    background-attachment: fixed;
+}
+
+html.dark body.outside {
+    --theme-color-ui-accent-text: #78c4ea;
+
+    /* Donkere kaart in Digisoul-navy in plaats van grijs */
+    --theme-color-gray-700: #1d4d6b;
+    --color-gray-700: #1d4d6b;
+    --theme-color-gray-850: #0c3a57;
+    --color-gray-850: #0c3a57;
+    --theme-color-gray-900: #082d45;
+    --color-gray-900: #082d45;
+    --theme-color-gray-925: #06263b;
+    --color-gray-925: #06263b;
+
+    background-color: #072f47 !important;
+    background-image:
+        radial-gradient(38rem 38rem at 6% 100%, rgb(254 203 17 / 0.16), transparent 60%),
+        radial-gradient(30rem 30rem at 100% 0%, rgb(245 103 26 / 0.14), transparent 60%),
+        radial-gradient(50rem 40rem at 50% 30%, rgb(21 154 226 / 0.28), transparent 70%);
+}
+
+/* Logo boven de kaart */
+body.outside .logo img {
+    width: 210px;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Kopjes in de Digisoul-letter */
+body.outside [data-ui-heading] {
+    font-family: 'Bricolage Grotesque', var(--font-sans), sans-serif;
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* Hoofdknop: Digisoul-blauw */
+body.outside button[type='submit'] {
+    background-image: none;
+    background-color: var(--ds-blue-500);
+    border-color: var(--ds-blue-600);
+}
+
+body.outside button[type='submit']:hover {
+    background-color: var(--ds-blue-600);
+}
+
+/* Regel onder de kaart */
+body.outside #statamic > div::after {
+    content: 'Gebouwd en onderhouden door Digisoul';
+    display: block;
+    margin-top: 1.5rem;
+    text-align: center;
+    font-family: 'Bricolage Grotesque', var(--font-sans), sans-serif;
+    font-size: 0.875rem;
+    color: var(--ds-blue-900);
+    opacity: 0.75;
+}
+
+html.dark body.outside #statamic > div::after {
+    color: #ffffff;
+    opacity: 0.6;
+}

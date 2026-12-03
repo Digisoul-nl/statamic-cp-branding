@@ -1,0 +1,27 @@
+{
+    "name": "digisoul/statamic-cp-branding",
+    "description": "Digisoul branding for the Statamic Control Panel login screen",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["statamic", "addon", "white-label", "branding"],
+    "require": {
+        "php": "^8.2",
+        "statamic/cms": "^6.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Digisoul\\CpBranding\\": "src"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Digisoul\\CpBranding\\ServiceProvider"
+            ]
+        },
+        "statamic": {
+            "name": "Digisoul CP Branding",
+            "description": "Digisoul branding for the Statamic Control Panel login screen"
+        }
+    }
+}
