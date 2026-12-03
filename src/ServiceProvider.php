@@ -3,18 +3,17 @@
 namespace Digisoul\CpBranding;
 
 use Statamic\Providers\AddonServiceProvider;
+use Statamic\Statamic;
 
 class ServiceProvider extends AddonServiceProvider
 {
     /*
-     * Statamic laadt dit bestand op elke CP-pagina; de CSS zelf is beperkt
-     * tot body.outside (inloggen, wachtwoord vergeten, 2FA).
+     * Gepubliceerd naar public/vendor/statamic-cp-branding/ bij statamic:install.
+     * Bewust geen $stylesheets: Statamic raakt daarvoor bij het opstarten de
+     * cache aan, wat faalt zolang die nog niet bestaat (CI, verse installs).
      */
-    protected $stylesheets = [
-        __DIR__.'/../resources/css/digisoul-cp.css',
-    ];
-
     protected $publishables = [
+        __DIR__.'/../resources/css' => 'css',
         __DIR__.'/../resources/img' => 'img',
     ];
 
@@ -36,6 +35,12 @@ class ServiceProvider extends AddonServiceProvider
         }
 
         $this->loadJsonTranslationsFrom(__DIR__.'/../lang');
+
+        // Statamic laadt dit bestand op elke CP-pagina; de CSS zelf is beperkt
+        // tot body.outside (inloggen, wachtwoord vergeten, 2FA).
+        Statamic::externalStyle(
+            '/vendor/'.$this->getAddon()->packageName().'/css/digisoul-cp.css?v='.md5((string) $this->getAddon()->version())
+        );
 
         $this->applyWhiteLabel();
     }
